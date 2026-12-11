@@ -1,7 +1,7 @@
 {
   "name": "@ryuu-64/dsh-answered-questions",
-  "version": "0.1.5",
-  "description": "Review answered questions in DeepSeek Harness. See every option, selected answers, and free text, including dsh-choice cards.",
+  "version": "0.1.6",
+  "description": "Review AI questions in the original DeepSeek Harness chat. See every option, your selections, and free text, including saved dsh-choice cards.",
   "type": "module",
   "license": "MIT",
   "author": "Ryuu-64",
