@@ -22,7 +22,7 @@ export const scenarios = {
     { label: '工程师', description: '开发和维护功能。' },
   ] }] } },
   multi: { name: 'ask_user_question', arguments: { questions: [{ id: 'fruit', header: '多选', question: '这次想带哪些水果？', multi_select: true, options: [
-    { label: '西瓜', description: '夏日解渴的瓜果。' },
+    { label: '西瓜（推荐）', description: '夏日解渴的瓜果。' },
     { label: '芒果', description: '热带香甜的水果。' },
     { label: '苹果', description: '适合随身携带。' },
   ] }] } },

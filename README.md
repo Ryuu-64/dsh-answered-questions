@@ -28,7 +28,9 @@ dsh plugin --profile desktop add @ryuu-64/dsh-answered-questions
 dsh plugin --profile web add @ryuu-64/dsh-answered-questions
 ```
 
-Supported DSH versions for this workflow: `0.2.1-rc.3`, `0.2.2-rc.3`, `0.2.2-rc.5`. See the [compatibility notes](https://github.com/Ryuu-64/dsh-answered-questions/blob/main/docs/compatibility.md) for tested hosts and limits.
+Plugin `0.1.7` supports DSH `0.2.1-rc.3`, `0.2.2-rc.3`, `0.2.2-rc.5`, and `0.3.0-rc.1` (DSH NEXT `2.0.27-next`). No version exemption is needed.
+
+If npm still offers an older build, [pack the checkout](https://github.com/Ryuu-64/dsh-answered-questions/blob/main/docs/development.md) and replace the package name above with the absolute path to the resulting `.tgz`. See the [compatibility notes](https://github.com/Ryuu-64/dsh-answered-questions/blob/main/docs/compatibility.md) for tested hosts and limits.
 
 ## Try it
 

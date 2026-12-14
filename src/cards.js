@@ -1,4 +1,5 @@
 import React from 'react';
+import { displayOptionLabel } from '../lib/native-questions.js';
 const h = React.createElement;
 
 export function Check() {
@@ -28,8 +29,6 @@ function OptionCopy({ label, description, recommendation, native = false, descri
     native && description && h('span', { id: descriptionId, className: 'aq-description aq-description-preview' }, description));
 }
 
-const recommendedSuffix = /\s*(?:\((?:recommended|推荐)\)|（(?:recommended|推荐)）)\s*$/i;
-
 function CopyToggle({ expanded, targetId, className, onClick, t }) {
   const label = t(expanded ? 'collapseText' : 'expandText');
   return h('button', {
@@ -41,7 +40,7 @@ function CopyToggle({ expanded, targetId, className, onClick, t }) {
 }
 
 function ReviewOption({ option, index, selected, multiple, expanded, descriptionId, onToggle, t }) {
-  const label = option.label.replace(recommendedSuffix, '');
+  const label = displayOptionLabel(option.label);
   const hasDescription = option.description !== undefined && option.description.trim() !== '';
   return h('div', {
     className: `aq-option-row${selected && !multiple ? ' aq-option-row-selected' : ''}`,

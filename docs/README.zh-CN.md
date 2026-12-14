@@ -28,7 +28,9 @@ dsh plugin --profile desktop add @ryuu-64/dsh-answered-questions
 dsh plugin --profile web add @ryuu-64/dsh-answered-questions
 ```
 
-这套操作适用 DSH `0.2.1-rc.3`、`0.2.2-rc.3`、`0.2.2-rc.5`。各版本的实测环境和限制见[兼容说明](https://github.com/Ryuu-64/dsh-answered-questions/blob/main/docs/compatibility.md)。
+插件 `0.1.7` 支持 DSH `0.2.1-rc.3`、`0.2.2-rc.3`、`0.2.2-rc.5` 和 `0.3.0-rc.1`（DSH NEXT `2.0.27-next`），无需设置版本例外。
+
+如果 npm 仍提供旧版，请先[从仓库打包](development.md)，再把上面命令里的包名换成生成的 `.tgz` 文件绝对路径。实测环境和限制见[兼容说明](compatibility.md)。
 
 ## 第一次使用
 

@@ -33,6 +33,33 @@ test("multi-select retains selected labels together with verbatim free text", ()
   assert.deepEqual(data.answers, answers);
 });
 
+test("DSH 0.3 restores recommendation labels for tool results and late replies without changing custom text", () => {
+  const options = [{ label: "西瓜（推荐）" }, { label: "芒果 (Recommended)" }, { label: "梨" }];
+  const answers = [{ id: "fruit", selected: ["西瓜", "芒果"], custom: "再带一点草莓（推荐）" }];
+  const records = [
+    [call("call-a", [{ ...questions[0], options, multi_select: true }]), result("call-a", answers)],
+    [late("call-a", [{ ...questions[0], options, multiSelect: true }], answers)],
+  ];
+  for (const events of records) {
+    const data = readNativeQuestionRecord(events, "call-a");
+    assert.deepEqual(data?.questions[0].options, options);
+    assert.deepEqual(data?.answers, [{ ...answers[0], selected: ["西瓜（推荐）", "芒果 (Recommended)"] }]);
+    assert.deepEqual(JSON.parse(data.text).answers, answers);
+  }
+});
+
+test("prefer exact labels, including legacy answers, and reject ambiguous or repeated selections", () => {
+  const parse = (labels, selected) => parseNativeAnswers({ answers: [{ id: "fruit", selected }] },
+    [{ ...questions[0], multiSelect: true, options: labels.map(label => ({ label })) }]);
+  const options = ["A (Recommended)", "A"];
+  for (const selected of [["A"], ["A (Recommended)"], options]) {
+    assert.deepEqual(parse(options, selected), [{ id: "fruit", selected }]);
+  }
+  assert.equal(parse(["A（推荐）", "A (Recommended)"], ["A"]), null);
+  assert.equal(parse(["A（推荐）", "B"], ["A", "A（推荐）"]), null);
+  assert.equal(parse(["A", "B"], ["A (Recommended)"]), null);
+});
+
 test("pure free-text question and custom-only single-select both retain the answer", () => {
   const batch = [{ id: "comment", question: "想补充什么？" }, ...questions];
   const answers = [{ id: "fruit", selected: [], custom: "荔枝" }, { id: "comment", selected: [], custom: "随便写" }];
