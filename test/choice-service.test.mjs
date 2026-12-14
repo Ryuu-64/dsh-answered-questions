@@ -212,6 +212,22 @@ test('owner verification uses the current DSH principal contract and rejects oth
   assert.throws(() => assertChoiceOperator({ invocation: { peer: { principal: { kind: 'owner' } }, signal: aborted.signal } }), /cancelled/);
 });
 
+test('DSH 0.2.0 accepts only the connection-owned operator object when there is no principal', () => {
+  const controller = new AbortController();
+  const operator = { id: 'operator' };
+  const check = (peer, connection) => assertChoiceOperator({ invocation: { peer, signal: controller.signal }, connection });
+  check(operator, { operator });
+  assert.throws(() => check({ ...operator }, { operator }), /operator/);
+  assert.throws(() => check(operator, undefined), /operator/);
+  assert.throws(() => check(undefined, {}), /operator/);
+  for (const principal of [undefined, null, { kind: 'shared' }]) {
+    const peer = { ...operator, principal };
+    assert.throws(() => check(peer, { operator: peer }), /operator/);
+  }
+  controller.abort(new Error('cancelled'));
+  assert.throws(() => check(operator, { operator }), /cancelled/);
+});
+
 test('wire schemas reject coercion, extra fields and incomplete success receipts', () => {
   for (const selectedIndex of [-1, 8, '0', 1.5, undefined]) assert.throws(() => chooseSchema.parse({ callId: 'c', selectedIndex }));
   assert.throws(() => getChoiceSchema.parse({ sessionId: '', callId: 'c' }));

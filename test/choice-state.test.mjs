@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CHOICE_METADATA, CHOICE_SOURCE } from '../lib/choice-protocol.js';
+import { cardDefinition } from '../src/card-placement.js';
 import { choiceDefinition, choiceReply, choiceResult, inspectChoice, normalizeChoiceArgs } from '../lib/choice-state.js';
 
 const args = { title: 'Pick a route', options: [{ kind: 'text', title: 'Left' }, { kind: 'image', title: 'Right', src: 'https://example.com/picture.png' }] };
@@ -32,6 +33,19 @@ test('display remains ready until exact tagged reply; replay retains all choices
   assert.equal(node.anchorSeq, 10);
   assert.equal(node.key, 'aq-choice:a');
   assert.equal(node.groupTree, 'turn');
+});
+
+test('0.2.0 shows the interactive and saved choice at the call anchor outside the folded process', () => {
+  const definition = cardDefinition({}, choiceDefinition);
+  const context = { id: 'a', key: 'aq-choice:a', start: { location: { kind: 'turn', turn: { turn: 1 } } } };
+  context.state = definition.start(context, { event: call });
+  for (const [event, status] of [[result, 'ready'], [reply, 'answered']]) {
+    context.state = definition.update(context, { event });
+    const node = definition.buildViewNode(context);
+    assert.deepEqual(node.location, { kind: 'session' });
+    assert.equal(node.anchorSeq, call.seq);
+    assert.equal(node.data.status, status);
+  }
 });
 
 test('model-only replacement copies cannot create or overwrite a visible answer', () => {

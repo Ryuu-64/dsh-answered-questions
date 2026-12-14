@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
+import { cardDefinition } from "../src/card-placement.js";
 import { createLegacyDefinition, parseNativeQuestions, parseNativeAnswers, readNativeQuestionRecord } from "../lib/native-questions.js";
 
 const questions = [{ id: "fruit", question: "想吃什么？", header: "水果",
@@ -167,6 +168,23 @@ test("Conversation reducer publishes a read-only card at settlement, and hides i
   context.current.set("chat", node);
   context.state = definition.update(context, { event: result("call-a", undefined, 3, { isError: true }), location });
   assert.equal(definition.buildViewNode(context).visibility, "hidden");
+});
+
+test("0.2.0 replay keeps the card outside the folded turn at the original result sequence", () => {
+  const native = createLegacyDefinition();
+  const definition = cardDefinition({}, native);
+  const location = { kind: "step", step: { step: 1 }, turn: { turn: 1 } };
+  const context = { id: "call-a", key: "test-key", start: { location } };
+  context.state = definition.start(context, { event: call(), location });
+  assert.equal(definition.buildViewNode(context), null);
+  context.state = definition.update(context, { event: result(), location });
+  const node = definition.buildViewNode(context);
+  assert.deepEqual(node.location, { kind: "session" });
+  assert.equal(node.anchorSeq, 2);
+  assert.deepEqual(node.data.answers[0].selected, ["芒果"]);
+  const modern = cardDefinition({ userText: {} }, native).buildViewNode(context);
+  assert.equal(modern.location, location);
+  assert.equal(modern.groupTree, "turn");
 });
 
 test("late reply uses its admitting turn and can be delegated to the host's existing renderer", () => {

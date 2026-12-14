@@ -143,13 +143,16 @@ try {
       const card = page.locator(`[data-aq-native="call_aq_${mode}"]`);
       await card.waitFor({ timeout: 30000 });
       assert.equal(await card.count(), 1, 'one full card per answer');
-      const expectedOptions = { single: 3, multi: 3, free: 2, skip: 2 }[mode];
-      assert.equal(await card.locator('.aq-option').count(), expectedOptions, 'all original options stay visible');
+      const expectedOptions = {
+        single: ['产品经理', '设计师', '工程师'], multi: ['西瓜', '芒果', '苹果'],
+        free: ['没有补充', '稍后再说'], skip: ['上午', '下午'],
+      }[mode];
+      assert.deepEqual(await card.locator('.aq-option .aq-label').allTextContents(), expectedOptions);
+      assert.equal(await card.locator('.aq-option:visible').count(), expectedOptions.length, 'all options remain outside a collapsed process');
       assert.deepEqual(await card.locator('.aq-option[data-selected="true"] .aq-label').allTextContents(), selected);
       assert.equal(await card.locator('.aq-option:enabled').count(), 0);
       assert.equal(await page.locator(`[data-question-reply="call_aq_${mode}"], [data-aq-native-fallback="call_aq_${mode}"]`).count(), 0);
       if (mode === 'multi') {
-        assert.deepEqual(await card.locator('.aq-label').allTextContents(), ['西瓜', '芒果', '苹果']);
         assert.equal(await card.locator('.aq-recommendation').innerText(), '推荐');
       }
       if (custom) {
@@ -183,8 +186,14 @@ try {
         await restartHost();
         const restored = await verifyCard('multi', ['西瓜', '芒果'], '再带一点草莓');
         await restored.screenshot({ path: path.join(run, 'multi-reopened.png') });
-        await verifyCard('single', ['产品经理']);
-        report.scenarios.push({ id: 'AQ-native-reopen', status: 'pass', freshContext: true, hostRestart: true, evidence: 'multi-reopened.png' });
+        const single = await verifyCard('single', ['产品经理']);
+        report.scenarios.push({
+          id: 'AQ-native-reopen', status: 'pass', freshContext: true, hostRestart: true, evidence: 'multi-reopened.png',
+          single: await single.locator('.aq-option[data-selected="true"] .aq-label').allTextContents(),
+          multi: await restored.locator('.aq-option[data-selected="true"] .aq-label').allTextContents(),
+          unselected: await restored.locator('.aq-option[data-selected="false"] .aq-label').allTextContents(),
+          custom: await restored.getByRole('textbox').inputValue(),
+        });
       }
       await send('free');
       await page.getByPlaceholder('输入你的答案', { exact: true }).fill('只填写这段自定义回答');

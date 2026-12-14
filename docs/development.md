@@ -4,7 +4,7 @@
 
 ## 浏览器回归
 
-准备包含 `@deepseek-ai/dsh` 的官方运行目录、Playwright、Chromium 和 PATH 中可用的 pnpm。测试 DSH `0.3.0-rc.2` 和 `0.3.0-rc.1` 时可用 Node.js `24.22.3`。先验证单独安装问答回看插件的场景。切换宿主版本时只更换 `--runtime` 路径，复用同一个 `.tgz`。
+准备包含 `@deepseek-ai/dsh` 的官方运行目录、Playwright、Chromium 和 PATH 中可用的 pnpm。用 Node.js `24.22.3` 分别在 `0.2.0-rc.2`、`0.2.2-rc.5`、`0.3.0-rc.1` 和 `0.3.0-rc.2` 上检查。先验证单独安装问答回看插件的场景。切换宿主版本时只更换 `--runtime` 路径，复用同一个 `.tgz`。
 
 ```text
 npm pack --pack-destination <已创建的外部目录>
@@ -16,6 +16,7 @@ node scripts/e2e.mjs --runtime <包含node_modules的DSH目录> --playwright <pl
 - 将 `--mode native` 换成 `--choice <dsh-choice@0.1.2目录>` 可同时检查原生问答和选择卡。省略 `--package` 时沿用复制源码的开发模式，需要准备 `dsh-choice`，无法验证安装流程。
 - `--mode parity` 检查原生字段转换、文本显示、长答案、长题目和翻页行为。
 - `--restart true` 关闭浏览器上下文并重启隔离宿主，从新上下文的侧栏重新打开同一条会话，检查原生单选、多选、补充文字和启用的选择卡。
+- 复核各次 `report.json` 的 `tarballSha256` 相同，且 `AQ-install` 和 `AQ-native-reopen` 均通过。`multi-reopened.png` 应显示西瓜和芒果已勾选、苹果未勾选、补充文字“再带一点草莓”。联用选择卡时还需检查 `AQ-choice` 与 `AQ-host-restart`。
 - `--base-port <端口>` 指定连续三个环回端口，便于分别运行不同版本。
 - 单元测试可通过 `DSH_NATIVE_CONTRACT_RUNTIMES` 接收现有 DSH 安装根目录的 JSON 数组，额外检查官方提问工具的参数转换和宿主的插件兼容性判断。
 

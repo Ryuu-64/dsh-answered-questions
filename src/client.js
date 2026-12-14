@@ -5,6 +5,7 @@ import { zh, en } from './strings.js';
 import styles from './styles.css';
 import { createLegacyDefinition, NATIVE_DEFINITION_KIND, parseNativeQuestions, parseNativeAnswers } from '../lib/native-questions.js';
 import { choiceDefinition } from '../lib/choice-state.js';
+import { cardDefinition } from './card-placement.js';
 import { choiceRemote, CHOICE_SERVICE, choiceSource } from '../lib/choice-protocol.js';
 const h = React.createElement;
 const NS = 'answeredQuestions';
@@ -107,8 +108,9 @@ export function apply(ctx) {
     return () => style.remove();
   }, 'answered-questions: styles');
   const hasLateReply = ctx.uiConversation.events.entries().some(definition => definition.kind === 'user-question-reply');
-  ctx.uiConversation.events.register(createLegacyDefinition({ nodeKind: nativeNodeKind, includeLateReplies: !hasLateReply }));
-  ctx.uiConversation.events.register(choiceDefinition);
+  const nativeDefinition = createLegacyDefinition({ nodeKind: nativeNodeKind, includeLateReplies: !hasLateReply });
+  ctx.uiConversation.events.register(cardDefinition(ctx.uiConversation, nativeDefinition));
+  ctx.uiConversation.events.register(cardDefinition(ctx.uiConversation, choiceDefinition));
   let api = null;
   const listeners = new Set();
   const remoteSource = {

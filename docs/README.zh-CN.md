@@ -28,7 +28,7 @@ dsh plugin --profile desktop add @ryuu-64/dsh-answered-questions
 dsh plugin --profile web add @ryuu-64/dsh-answered-questions
 ```
 
-插件 `0.1.7` 支持 DSH `0.3.0-rc.2` 和 DSH NEXT `2.0.27-next` 所带的 `0.3.0-rc.1`，同时保留对 `0.2.1-rc.3`、`0.2.2-rc.3` 和 `0.2.2-rc.5` 的支持。无需设置版本例外。
+插件 `0.1.8` 支持 DSH `0.2.0-rc.2`、`0.2.1-rc.3`、`0.2.2-rc.3`、`0.2.2-rc.5`、`0.3.0-rc.1` 和 `0.3.0-rc.2`，无需设置版本例外。使用 `0.2.0-rc.2` 时，请选择从 `0.1.8` 开始明确支持该宿主的插件版本。
 
 如果 npm 仍提供旧版，请先[从仓库打包](development.md)，再把上面命令里的包名换成生成的 `.tgz` 文件绝对路径。实测环境和限制见[兼容说明](compatibility.md)。
 
