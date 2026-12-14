@@ -213,14 +213,14 @@ try {
       await choice.locator('[data-aq-pick="1"]').click();
       await page.waitForFunction(() => document.querySelector('[data-aq-choice="call_aq_choice"] .aq-option[data-selected="true"]'));
       await page.reload();
-      await choice.waitFor();
-      assert.equal(await choice.locator('.aq-option[data-selected="true"]').count(), 1);
+      // The card can remount while the reply is still queued. Verify the durable answer.
+      await choice.getByText('已回答', { exact: true }).waitFor();
+      assert.equal(await choice.locator('.aq-option[data-selected="true"]').getAttribute('data-aq-pick'), '1');
       assert.equal(await choice.locator('.aq-option').count(), 4, 'three offered options and none choice remain');
       assert.equal(await choice.locator('[data-aq-pick]:not([disabled])').count(), 0, 'submitted card cannot be answered twice');
       await choice.screenshot({ path: path.join(run, 'choice.png') });
       report.scenarios.push({ id: 'AQ-choice', status: 'pass', refresh: true, evidence: 'choice.png' });
       if (args.restart === 'true') {
-        await choice.getByText('已回答', { exact: true }).waitFor();
         await restartHost();
         choice = page.locator('[data-aq-choice="call_aq_choice"]');
         await choice.waitFor();

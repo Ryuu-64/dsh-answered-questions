@@ -4,7 +4,7 @@
 
 ## 浏览器回归
 
-准备包含 `@deepseek-ai/dsh` 的官方运行目录、Playwright、Chromium 和 PATH 中可用的 pnpm。测试 DSH `0.3.0-rc.1` 时可用 Node.js `24.22.3`。先验证单独安装问答回看插件的场景。
+准备包含 `@deepseek-ai/dsh` 的官方运行目录、Playwright、Chromium 和 PATH 中可用的 pnpm。测试 DSH `0.3.0-rc.2` 和 `0.3.0-rc.1` 时可用 Node.js `24.22.3`。先验证单独安装问答回看插件的场景。切换宿主版本时只更换 `--runtime` 路径，复用同一个 `.tgz`。
 
 ```text
 npm pack --pack-destination <已创建的外部目录>
