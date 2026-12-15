@@ -2,35 +2,17 @@
 
 English | [简体中文](https://github.com/Ryuu-64/dsh-answered-questions/blob/main/docs/README.zh-CN.md)
 
-npm: [@ryuu-64/dsh-answered-questions](https://www.npmjs.com/package/@ryuu-64/dsh-answered-questions) · Maintained by [Ryuu-64](https://github.com/Ryuu-64). · [Plugin page](https://www.ryuu64.top/dsh/en/dsh-answered-questions/)
+npm: [@ryuu-64/dsh-answered-questions](https://www.npmjs.com/package/@ryuu-64/dsh-answered-questions) · Maintained by [Ryuu-64](https://github.com/Ryuu-64) · [Screenshots and overview](https://www.ryuu64.top/dsh/en/dsh-answered-questions/)
 
 Keep the question, every option, and your answer visible in **DeepSeek Harness (DSH)** after you reply. Return to a conversation later and see what you chose, along with the alternatives.
 
-## See it in action
-
-After you answer a multiple-choice question, the card keeps your selections, the unselected options, and any extra text you entered. It uses DSH's native styling.
-
-![Full DSH chat showing an answered multiple-choice question with selected and unselected options and an additional written answer](https://raw.githubusercontent.com/Ryuu-64/dsh-answered-questions/main/docs/screenshots/answered-multi-select-desktop.png)
-
-*The full conversation view, shown in Simplified Chinese.*
-
 ## Install
 
-**Desktop**
+Open [installation options](https://www.ryuu64.top/dsh/en/dsh-answered-questions/#install) and copy the versioned package name under **Install manually**. In DSH, open **Plugins → Add plugin**, paste the name and enable it. The same page offers an install prompt and terminal commands for Desktop and Web.
 
-```sh
-dsh plugin --profile desktop add @ryuu-64/dsh-answered-questions
-```
+DSH checks the selected release’s requirements. To choose another release, use `@ryuu-64/dsh-answered-questions@VERSION` with its exact version. [Latest npm manifest](https://registry.npmjs.org/@ryuu-64%2Fdsh-answered-questions/latest)
 
-**Web**
-
-```sh
-dsh plugin --profile web add @ryuu-64/dsh-answered-questions
-```
-
-Plugin `0.1.9` adds DSH `0.2.1-rc.2` and `0.2.2-rc.1`. It also supports `0.2.0-rc.2`, `0.2.1-rc.3`, `0.2.2-rc.3`, `0.2.2-rc.5`, `0.3.0-rc.1`, and `0.3.0-rc.2`. No version exemption is needed.
-
-If npm still offers an older build, [pack the checkout](https://github.com/Ryuu-64/dsh-answered-questions/blob/main/docs/development.md) and replace the package name above with the absolute path to the resulting `.tgz`. See the [compatibility notes](https://github.com/Ryuu-64/dsh-answered-questions/blob/main/docs/compatibility.md) for tested hosts and limits.
+To try a checkout, check [`peerDependencies` on main](https://github.com/Ryuu-64/dsh-answered-questions/blob/main/package.json) and [install the development dependencies](https://github.com/Ryuu-64/dsh-answered-questions/blob/main/docs/development.md). Run `npm pack` in the repository and replace the versioned package name in the terminal command with the absolute path to the resulting `.tgz` file.
 
 ## Try it
 
@@ -43,10 +25,6 @@ Ask the assistant to use the native question tool, for example:
 3. Refresh or reopen the conversation to review your answer again. Load earlier history if the question is not yet visible. When a request contains several questions, use the arrows at the bottom of the card to move between them.
 
 Compatible with [dsh-choice](https://github.com/machine202502/dsh-choice).
-
-![Full DSH chat showing a choice card with all routes preserved and the selected riverside route highlighted](https://raw.githubusercontent.com/Ryuu-64/dsh-answered-questions/main/docs/screenshots/answered-choice-desktop.png)
-
-*Shown with the interface in Simplified Chinese.*
 
 ## What stays visible
 
@@ -70,5 +48,4 @@ Report problems in [GitHub Issues](https://github.com/Ryuu-64/dsh-answered-quest
 
 QQ group: **1129212995**.
 
-- [Compatibility and history limits (Chinese)](https://github.com/Ryuu-64/dsh-answered-questions/blob/main/docs/compatibility.md)
 - [Acknowledgments](https://github.com/Ryuu-64/dsh-answered-questions/blob/main/NOTICE.md) · [MIT license](https://github.com/Ryuu-64/dsh-answered-questions/blob/main/LICENSE)

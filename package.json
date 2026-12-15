@@ -19,10 +19,7 @@
     "README.md",
     "docs/README.zh-CN.md",
     "LICENSE",
-    "NOTICE.md",
-    "docs/compatibility.md",
-    "docs/development.md",
-    "docs/screenshots"
+    "NOTICE.md"
   ],
   "repository": {
     "type": "git",

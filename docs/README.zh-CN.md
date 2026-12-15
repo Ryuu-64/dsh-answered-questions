@@ -2,35 +2,17 @@
 
 [English](https://github.com/Ryuu-64/dsh-answered-questions/blob/main/README.md) | 简体中文
 
-npm 包：[@ryuu-64/dsh-answered-questions](https://www.npmjs.com/package/@ryuu-64/dsh-answered-questions) · 由 [Ryuu-64](https://github.com/Ryuu-64) 维护。 · [插件页面](https://www.ryuu64.top/dsh/dsh-answered-questions/)
+npm 包：[@ryuu-64/dsh-answered-questions](https://www.npmjs.com/package/@ryuu-64/dsh-answered-questions) · 由 [Ryuu-64](https://github.com/Ryuu-64) 维护 · [效果预览](https://www.ryuu64.top/dsh/dsh-answered-questions/)
 
 让 **DeepSeek Harness（DSH）** 在你回答后，仍把问题、全部选项和你的答案留在聊天里。过一会儿再看，也能知道当时选了什么、还有哪些选项。
 
-## 看看效果
-
-多选题回答后，选中项保留勾选，未选项和补充文字也一起留下。卡片沿用 DSH 的原生样式。
-
-![完整 DSH 聊天界面中的多选回看：保留勾选项、未选项和补充文字](https://raw.githubusercontent.com/Ryuu-64/dsh-answered-questions/main/docs/screenshots/answered-multi-select-desktop.png)
-
-*完整对话界面中的多选回看。*
-
 ## 安装
 
-**桌面版**
+在[安装区](https://www.ryuu64.top/dsh/dsh-answered-questions/#install)展开「手动安装」，复制带版本号的包名。打开 DSH 的「插件 → 添加插件」，粘贴并启用。也可以在同一页复制安装提示词或桌面版、Web 版命令。
 
-```sh
-dsh plugin --profile desktop add @ryuu-64/dsh-answered-questions
-```
+DSH 会检查所选版本的兼容声明。手动指定其他版本时，使用 `@ryuu-64/dsh-answered-questions@版本号`。[查看 npm 最新发布包声明](https://registry.npmjs.org/@ryuu-64%2Fdsh-answered-questions/latest)
 
-**Web 版**
-
-```sh
-dsh plugin --profile web add @ryuu-64/dsh-answered-questions
-```
-
-插件 `0.1.9` 新增对 DSH `0.2.1-rc.2` 和 `0.2.2-rc.1` 的支持，保留对 `0.2.0-rc.2`、`0.2.1-rc.3`、`0.2.2-rc.3`、`0.2.2-rc.5`、`0.3.0-rc.1` 和 `0.3.0-rc.2` 的支持，无需设置版本例外。
-
-如果 npm 仍提供旧版，请先[从仓库打包](development.md)，再把上面命令里的包名换成生成的 `.tgz` 文件绝对路径。实测环境和限制见[兼容说明](compatibility.md)。
+试用源码时，请先查看[main 分支的 `peerDependencies`](https://github.com/Ryuu-64/dsh-answered-questions/blob/main/package.json)，按[开发步骤](https://github.com/Ryuu-64/dsh-answered-questions/blob/main/docs/development.md)装好依赖。在仓库运行 `npm pack`，再用生成的 `.tgz` 文件绝对路径替换安装命令中带版本号的包名。
 
 ## 第一次使用
 
@@ -43,8 +25,6 @@ dsh plugin --profile web add @ryuu-64/dsh-answered-questions
 3. 刷新页面或重新打开这段聊天，仍可回看答案；较早的内容需要先加载历史。一次有多道题时，用卡片底部的箭头翻页。
 
 兼容 [dsh-choice](https://github.com/machine202502/dsh-choice)。
-
-![完整 DSH 聊天界面中的选择卡回看：全部路线保留，选中的路线突出显示](https://raw.githubusercontent.com/Ryuu-64/dsh-answered-questions/main/docs/screenshots/answered-choice-desktop.png)
 
 ## 常用操作与限制
 
@@ -68,5 +48,4 @@ dsh plugin --profile web add @ryuu-64/dsh-answered-questions
 
 QQ 交流群：**1129212995**。
 
-- [兼容范围与历史记录边界](https://github.com/Ryuu-64/dsh-answered-questions/blob/main/docs/compatibility.md)
 - [作者与致谢](https://github.com/Ryuu-64/dsh-answered-questions/blob/main/NOTICE.md) · [MIT 许可证](https://github.com/Ryuu-64/dsh-answered-questions/blob/main/LICENSE)
