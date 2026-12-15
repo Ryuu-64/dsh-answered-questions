@@ -34,6 +34,17 @@ test("multi-select retains selected labels together with verbatim free text", ()
   assert.deepEqual(data.answers, answers);
 });
 
+test("0.2.1 and 0.2.2 replay only submitted options even when the host preselected multiple recommendations", () => {
+  const options = [{ label: "西瓜（推荐）" }, { label: "芒果" }, { label: "苹果 (Recommended)" }];
+  const batch = [{ ...questions[0], multi_select: true, options }];
+  for (const selected of [["西瓜（推荐）", "芒果"], ["苹果 (Recommended)"], []]) {
+    const answers = [{ id: "fruit", selected, custom: "再带一点草莓" }];
+    const card = readNativeQuestionRecord([call("call-a", batch), result("call-a", answers)], "call-a");
+    assert.deepEqual(card.questions[0].options, options);
+    assert.deepEqual(card.answers, answers);
+  }
+});
+
 test("DSH 0.3 restores recommendation labels for tool results and late replies without changing custom text", () => {
   const options = [{ label: "西瓜（推荐）" }, { label: "芒果 (Recommended)" }, { label: "梨" }];
   const answers = [{ id: "fruit", selected: ["西瓜", "芒果"], custom: "再带一点草莓（推荐）" }];

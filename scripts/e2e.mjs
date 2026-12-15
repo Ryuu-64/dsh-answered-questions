@@ -153,7 +153,10 @@ try {
       assert.equal(await card.locator('.aq-option:enabled').count(), 0);
       assert.equal(await page.locator(`[data-question-reply="call_aq_${mode}"], [data-aq-native-fallback="call_aq_${mode}"]`).count(), 0);
       if (mode === 'multi') {
-        assert.equal(await card.locator('.aq-recommendation').innerText(), '推荐');
+        const recommended = card.locator('.aq-option:has(.aq-recommendation)');
+        assert.deepEqual(await recommended.locator('.aq-label').allTextContents(), ['西瓜', '苹果']);
+        assert.deepEqual(await recommended.locator('.aq-recommendation:visible').allTextContents(), ['推荐', '推荐']);
+        assert.deepEqual(await card.locator('.aq-option[data-selected="false"] .aq-label').allTextContents(), ['苹果']);
       }
       if (custom) {
         assert.equal(await card.getByRole('textbox').inputValue(), custom);
@@ -177,11 +180,19 @@ try {
       await checkNative('single', ['产品经理']);
       await send('multi');
       const watermelon = page.getByRole('checkbox', { name: '西瓜', exact: true });
-      if (!await watermelon.isChecked()) await watermelon.click();
+      const apple = page.getByRole('checkbox', { name: '苹果', exact: true });
+      const firstChecked = await watermelon.isChecked();
+      const lastChecked = await apple.isChecked();
+      // 0.2.1 only recommends the first option. 0.2.2 preselects every marked checkbox.
+      if (version === '0.2.1-rc.2') assert.deepEqual([firstChecked, lastChecked], [true, false]);
+      if (version === '0.2.2-rc.1') assert.deepEqual([firstChecked, lastChecked], [true, true]);
+      if (!firstChecked) await watermelon.click();
+      if (lastChecked) await apple.click();
       await page.getByRole('checkbox', { name: '芒果', exact: true }).click();
       await page.getByPlaceholder('输入你的答案', { exact: true }).fill('再带一点草莓');
       await page.getByRole('button', { name: '提交', exact: true }).click();
       await checkNative('multi', ['西瓜', '芒果'], '再带一点草莓');
+      report.scenarios.push({ id: 'AQ-recommendations', status: 'pass', firstChecked, lastChecked, deselectedApple: lastChecked });
       if (args.restart === 'true') {
         await restartHost();
         const restored = await verifyCard('multi', ['西瓜', '芒果'], '再带一点草莓');
