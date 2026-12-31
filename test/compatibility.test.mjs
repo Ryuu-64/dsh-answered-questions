@@ -3,7 +3,8 @@ import test from 'node:test';
 import { pathToFileURL } from 'node:url';
 import manifest from '../package.json' with { type: 'json' };
 
-const versions = ['0.2.0-rc.2', '0.2.1-rc.2', '0.2.1-rc.3', '0.2.2-rc.1', '0.2.2-rc.3', '0.2.2-rc.5', '0.3.0-rc.1', '0.3.0-rc.2'];
+const versions = ['0.2.0-rc.2', '0.2.1-rc.2', '0.2.1-rc.3', '0.2.2-rc.1', '0.2.2-rc.3', '0.2.2-rc.5', '0.3.0-rc.1', '0.3.0-rc.2',
+  '0.3.0-rc.3', '0.3.0-rc.4', '0.3.0-rc.5', '0.4.0-rc.1', '0.4.0-rc.2'];
 
 test('the client and host declare the same tested DSH releases', () => {
   const peers = manifest.peerDependencies;
@@ -25,6 +26,6 @@ for (const runtime of JSON.parse(process.env.DSH_NATIVE_CONTRACT_RUNTIMES ?? '[]
     for (const version of versions) {
       assert.equal(boot.evaluatePluginCompatibility(manifest, {}, version), undefined, version);
     }
-    assert.equal(boot.evaluatePluginCompatibility(manifest, {}, '0.3.0-rc.3')?.exempted, false);
+    assert.equal(boot.evaluatePluginCompatibility(manifest, {}, '0.4.1-alpha.1')?.exempted, false);
   });
 }

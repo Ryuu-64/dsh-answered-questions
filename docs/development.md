@@ -1,5 +1,13 @@
 # 开发与验证
 
+## 0.1.10 的 DSH 0.3 和 0.4 验收
+
+2026-12-31 在 Web 和 Windows x64 Desktop 使用同一份插件安装包，逐一检查 `0.3.0-rc.3`、`0.3.0-rc.4`、`0.3.0-rc.5`、`0.4.0-rc.1` 和 `0.4.0-rc.2`。每次使用新的隔离配置，通过宿主自带的插件管理器安装目标历史和问答回看，保留默认版本检查。
+
+使用 `scripts/fixture-model.mjs` 提供的本地模型和 `@machine202502/dsh-choice@0.1.2`。先回看已保存的单选、多选和选择卡，再新建会话，依次发送 `AQ_TEST_single`、`AQ_TEST_multi` 和 `AQ_TEST_choice`。选择产品经理，再选西瓜和芒果，取消推荐的苹果，填写「再带一点草莓」。核对回看时选项齐全、推荐标记仍在，且苹果未选中。选择卡选「绕到河边」，核对其余选项仍在且无法重复提交。重启宿主，重开会话核对全部三张卡和补充文字。
+
+将 `DSH_NATIVE_CONTRACT_RUNTIMES` 设为五个 npm 宿主目录组成的 JSON 数组，再运行 `npm run check`，同时检查安装条件、工具调用和问答协议。
+
 在仓库根目录运行 `npm ci --ignore-scripts --legacy-peer-deps` 安装开发依赖，然后运行 `npm run build` 和 `npm run check`。构建产物 `lib/client.js` 是插件发布所需的文件，必须与源码一起提交。
 
 ## 浏览器回归
